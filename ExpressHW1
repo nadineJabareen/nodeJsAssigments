@@ -1,0 +1,36 @@
+/* נאדין גבארין + אור סלמאן 
+ * Assignment 1 HW מחוברת כיתה 
+ *  HTML page for every path that starts with /users
+ * a different answer for any other path + two middlewares (Hello1 and  Hello2) that run on every request
+ */
+
+const express = require('express');
+const app = express();
+const port = 3000;
+
+// Middleware 1: runs on every request
+const hello1 = (req, res, next) => {
+  console.log('Hello1');
+  next();
+};
+
+// Middleware 2: runs on every request
+const hello2 = (req, res, next) => {
+  console.log('Hello2');
+  next();
+};
+
+
+// Every path that starts with /users
+app.use('/users',hello1, hello2, (req, res) => {
+  res.send('<h1>USERS</h1><p>you arrived at Users page Successfully </p>');
+});
+
+// Every other path --> different content
+app.use(hello1, hello2,(req, res) => {
+  res.send("when its not '/users' it will be STARWARS - may the Force be with you");
+});
+
+app.listen(port, () => {
+  console.log(`The application is running on port ${port}`);
+});
